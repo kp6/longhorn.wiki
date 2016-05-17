@@ -15,18 +15,20 @@ Questions:
 Requirement choices:
 A. Backup volume point in time data state.
 - Requires folding/diff like multi- snapshot data resolution logic to produce full/diff/inc data state
- - full backup actions:
-  -- take a snap;
-  -- resolve volume content against the snap;
-  -- encode the content
- - incremental:
-  -- find the last backed up snap (base);
-  -- take snap (target);
-  -- produce content diff of target against against base 
-  -- encode
-  -- remove stale snapshots?
 B. Backup entire volume state: selected snapshot files (entire snapshot chain from root to target snapshot)
 - selected snapshot files are encoded as-is
+
+Full Backup actions:
+- take a snap;
+- resolve volume content against the snap (A. only);
+- encode the content
+
+Incremental backup actions:
+- find the last backed up snap (base);
+- take snap (target);
+- produce content diff of target against against base (A. only) 
+- encode
+- remove stale snapshots? keep last two backup snaps?
 
 Storage granularity choices:
 G1.
