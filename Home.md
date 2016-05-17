@@ -13,10 +13,10 @@ Questions:
 - How much of the convoy backup implementation can be reused and to what degree it should drive our design?
 
 Requirement choices:
-A. Backup volume point in time data state.
-- Requires folding/diff like multi- snapshot data resolution logic to produce full/diff/inc data state
-B. Backup entire volume state: selected snapshot files (entire snapshot chain from root to target snapshot)
-- selected snapshot files are encoded as-is
+- A. Backup volume point in time data state.
+ - Requires folding/diff like multi- snapshot data resolution logic to produce full/diff/inc data state
+- B. Backup entire volume state: selected snapshot files (entire snapshot chain from root to target snapshot)
+ - selected snapshot files are encoded as-is
 
 Full Backup actions:
 - take a snap;
