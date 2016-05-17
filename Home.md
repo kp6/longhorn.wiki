@@ -45,6 +45,7 @@ G2.
 Notes: 
 - A or B:
  - both approaches above require sparse data/metadata encoding
+ - ... and decoding for restore
  - B. seems simpler 
  - B. has a nice property of binary equivalence to backup/reproduce issues
 
