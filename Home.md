@@ -1,4 +1,9 @@
-# Backup and restore notes:
+# Backup and restore 
+## Summary
+Current backup approach is to use "point in time" volume data state (choice A. below) with chunks at the backup location.
+See below for more details.
+
+## Details
 Requirements:
 - Backup types:
  - full (slow backup, fast restore)
@@ -31,13 +36,16 @@ Incremental backup actions:
 - remove stale snapshots? keep last two backup snaps?
 
 Storage granularity choices:
+
 G1.
 - chunky: something like 2MB chunk per file
- - may be friendlier to dedupe if we decide to implement it 
+ - dedupe friendly 
  - some sparseness granularity loss
   - binary state is lost: this makes using backup to save and restore volume state impossible to reproduce/resolve issues 
  - more file management 
  - is there any significant advantage if using chunks?
+  - simpler backup and cleanup scheme: incremental with periodic GC
+
 G2.
 - whole: 
  - just two files with metadata and data per snapshot 
@@ -50,8 +58,6 @@ Notes:
  - ... and decoding for restore
  - B. seems simpler 
  - B. has a nice property of binary equivalence to backup/reproduce issues
+ - A. produces minimal churn at backup location with incremental backup and cleanup scheme
 
 - it looks like we might need a concept of backup related snapshot as opposed to user induced (for other reasons: say, revert). The reason is to have a snapshot reference for incremental backup. Otherwise we would need to read the backup data to serve as a base.
-
-- Granularity:
- - G2: seems more attractive
